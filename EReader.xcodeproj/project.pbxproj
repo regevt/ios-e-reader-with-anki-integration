@@ -16,8 +16,8 @@
 /* Begin PBXFileReference section */
 		E1000000000000000000A004 /* EReader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EReader.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E1000000000000000000A010 /* EReader-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "EReader-Info.plist"; sourceTree = "<group>"; };
-		E1000000000000000000A012 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Signing.xcconfig; sourceTree = "<group>"; };
 		E1000000000000000000A011 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		E1000000000000000000A012 /* Config/Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -47,7 +47,7 @@
 			isa = PBXGroup;
 			children = (
 				E1000000000000000000A011 /* README.md */,
-				E1000000000000000000A012 /* Signing.xcconfig */,
+				E1000000000000000000A012 /* Config/Signing.xcconfig */,
 				E1000000000000000000A010 /* EReader-Info.plist */,
 				E1000000000000000000A005 /* EReader */,
 				E1000000000000000000A003 /* Products */,
@@ -199,7 +199,7 @@
 		};
 		E1000000000000000000A00E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E1000000000000000000A012 /* Signing.xcconfig */;
+			baseConfigurationReference = E1000000000000000000A012 /* Config/Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -229,7 +229,7 @@
 		};
 		E1000000000000000000A00F /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E1000000000000000000A012 /* Signing.xcconfig */;
+			baseConfigurationReference = E1000000000000000000A012 /* Config/Signing.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

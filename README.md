@@ -16,7 +16,8 @@ a foreign language: translate any word or sentence, keep a list of saved words, 
 - **Pages left**: a small line at the bottom of the page shows how many pages are left in the chapter
   (in the book, for PDFs and comics). It can be turned off in the Aa settings.
 - **Comics (CBZ)**: page images shown full screen, with two pages side by side on an iPad or an
-  iPhone held sideways, and a right-to-left (manga) reading direction per comic.
+  iPhone held sideways, and a right-to-left (manga) reading direction per comic. Double-tap to
+  zoom into a panel; double-tap again to zoom back out.
 - **Bookmarks, highlights and notes**, plus **search inside the book**.
 - **Dictionary**: Look Up on any selection uses the iOS dictionary.
 - **Translation**: select text and tap Translate. Uses Apple's on-device Translation framework

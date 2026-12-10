@@ -97,6 +97,9 @@ final class ReaderModel: EPUBNavigatorDelegate, PDFNavigatorDelegate {
     @ObservationIgnored private var hasReportedFirstLocation = false
     @ObservationIgnored private var searchTask: Task<Void, Never>?
     @ObservationIgnored private var autoHideTask: Task<Void, Never>?
+    @ObservationIgnored private let comicZoom = ComicZoom()
+    @ObservationIgnored private var pendingToggle: Task<Void, Never>?
+    @ObservationIgnored private var lastDoubleTap = Date.distantPast
 
     init(book: Book) {
         self.book = book
@@ -167,6 +170,11 @@ final class ReaderModel: EPUBNavigatorDelegate, PDFNavigatorDelegate {
                     )
                 )
                 comic.delegate = self
+                comicZoom.attach(to: comic.view)
+                comicZoom.onDoubleTap = { [weak self] in
+                    self?.pendingToggle?.cancel()
+                    self?.lastDoubleTap = .now
+                }
                 navigator = comic
             } else if publication.conforms(to: .pdf) {
                 navigator = try PDFNavigatorViewController(
@@ -189,7 +197,20 @@ final class ReaderModel: EPUBNavigatorDelegate, PDFNavigatorDelegate {
             navigator.addObserver(.activate { [weak self] _ in
                 guard let self else { return false }
                 self.autoHideTask?.cancel()
-                self.chromeVisible.toggle()
+                if self.isComic {
+                    // The second tap of a double tap (zoom) arrives here too.
+                    if Date.now.timeIntervalSince(self.lastDoubleTap) < 0.5 { return true }
+                    // Wait to see whether this is the first tap of a double
+                    // tap (zoom) before showing or hiding the toolbars.
+                    self.pendingToggle?.cancel()
+                    self.pendingToggle = Task { [weak self] in
+                        try? await Task.sleep(for: .milliseconds(320))
+                        guard !Task.isCancelled else { return }
+                        self?.chromeVisible.toggle()
+                    }
+                } else {
+                    self.chromeVisible.toggle()
+                }
                 return true
             }).store(in: &inputTokens)
 
