@@ -107,6 +107,7 @@ final class ReaderModel: EPUBNavigatorDelegate, PDFNavigatorDelegate {
     }
 
     var isEPUB: Bool { book.format == .epub }
+    var isComic: Bool { book.format == .cbz }
     var canSearch: Bool { isEPUB && publication?.isSearchable == true }
 
     /// Main language of the book (BCP 47), guessed from the title when the book doesn't say.
@@ -154,6 +155,19 @@ final class ReaderModel: EPUBNavigatorDelegate, PDFNavigatorDelegate {
                     self.editingHighlight = self.annotations.highlights.first { $0.id == id }
                 }
                 navigator = epub
+            } else if publication.conforms(to: .divina) {
+                // Comics: Readium shows page images in its fixed-layout
+                // EPUB navigator. There's no text, so no editing actions.
+                let comic = try EPUBNavigatorViewController(
+                    publication: publication,
+                    initialLocation: initialLocation,
+                    config: .init(
+                        preferences: comicPreferences(settings),
+                        editingActions: []
+                    )
+                )
+                comic.delegate = self
+                navigator = comic
             } else if publication.conforms(to: .pdf) {
                 navigator = try PDFNavigatorViewController(
                     publication: publication,
@@ -196,10 +210,21 @@ final class ReaderModel: EPUBNavigatorDelegate, PDFNavigatorDelegate {
 
     func apply(_ settings: ReaderSettings) {
         if let epub = navigator as? EPUBNavigatorViewController {
-            epub.submitPreferences(epubPreferences(settings))
+            epub.submitPreferences(isComic ? comicPreferences(settings) : epubPreferences(settings))
         } else if let pdf = navigator as? PDFNavigatorViewController {
             pdf.submitPreferences(settings.pdfPreferences)
         }
+    }
+
+    /// Comic settings plus this book's reading direction (right to left for manga).
+    private func comicPreferences(_ settings: ReaderSettings) -> EPUBPreferences {
+        var prefs = settings.comicPreferences
+        switch direction {
+        case .automatic: break
+        case .leftToRight: prefs.readingProgression = .ltr
+        case .rightToLeft: prefs.readingProgression = .rtl
+        }
+        return prefs
     }
 
     /// App-wide reading settings plus this book's language and direction.

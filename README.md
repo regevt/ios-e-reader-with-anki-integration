@@ -1,6 +1,6 @@
 # iOS E-Reader with Anki Integration
 
-A personal iPhone/iPad e-reader for DRM-free **EPUB** and **PDF** books, built with SwiftUI and the
+A personal iPhone/iPad e-reader for DRM-free **EPUB** and **PDF** books and **CBZ** comics, built with SwiftUI and the
 [Readium Swift Toolkit](https://github.com/readium/swift-toolkit) (3.11). It is made for reading in
 a foreign language: translate any word or sentence, keep a list of saved words, and send them to
 [Anki](https://apps.ankiweb.net) as flashcards. The app itself is called **EReader**.
@@ -14,7 +14,9 @@ a foreign language: translate any word or sentence, keep a list of saved words, 
   to show or hide the toolbars. Table of contents, a progress slider, and it remembers where you were
   in every book. Chapters always start on a new page. Right-to-left books (Hebrew) are supported.
 - **Pages left**: a small line at the bottom of the page shows how many pages are left in the chapter
-  (in the book, for PDFs). It can be turned off in the Aa settings.
+  (in the book, for PDFs and comics). It can be turned off in the Aa settings.
+- **Comics (CBZ)**: page images shown full screen, with two pages side by side on an iPad or an
+  iPhone held sideways, and a right-to-left (manga) reading direction per comic.
 - **Bookmarks, highlights and notes**, plus **search inside the book**.
 - **Dictionary**: Look Up on any selection uses the iOS dictionary.
 - **Translation**: select text and tap Translate. Uses Apple's on-device Translation framework
@@ -30,7 +32,7 @@ a foreign language: translate any word or sentence, keep a list of saved words, 
 
 ## Managing books from a computer
 
-The app's **Documents folder is the library**. Any EPUB or PDF in it, including inside sub-folders,
+The app's **Documents folder is the library**. Any EPUB, PDF or CBZ file in it, including inside sub-folders,
 shows up, and deleting a file removes the book. Files added while the app is open appear by
 themselves.
 
@@ -83,7 +85,6 @@ App data outside Documents (not visible in Finder): `Application Support/Library
 
 ## Not yet
 
-- CBZ comics. Readium's comic navigator needs its HTTP server adapter.
 - Read-aloud and iCloud sync.
 
 ## License

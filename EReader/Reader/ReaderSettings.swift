@@ -88,6 +88,8 @@ final class ReaderSettings {
         var publisherStyles: Bool = true
         var scroll: Bool = false
         var pdfScroll: Bool = false
+        /// Comics: show two pages side by side ("auto" = when the screen is wide enough).
+        var comicSpread: String = "auto"
 
         // Translation and Anki
         var translateTo: TranslationLanguage = .en
@@ -117,6 +119,7 @@ final class ReaderSettings {
             publisherStyles = (try? c.decode(Bool.self, forKey: .publisherStyles)) ?? d.publisherStyles
             scroll = (try? c.decode(Bool.self, forKey: .scroll)) ?? d.scroll
             pdfScroll = (try? c.decode(Bool.self, forKey: .pdfScroll)) ?? d.pdfScroll
+            comicSpread = (try? c.decode(String.self, forKey: .comicSpread)) ?? d.comicSpread
             translateTo = (try? c.decode(TranslationLanguage.self, forKey: .translateTo)) ?? d.translateTo
             ankiDeck = (try? c.decode(String.self, forKey: .ankiDeck)) ?? d.ankiDeck
             ankiNoteType = (try? c.decode(String.self, forKey: .ankiNoteType)) ?? d.ankiNoteType
@@ -174,6 +177,14 @@ final class ReaderSettings {
             scroll: v.scroll,
             textAlign: v.publisherStyles ? nil : (v.justify ? .justify : .start),
             theme: v.theme.readium
+        )
+    }
+
+    /// Comics are fixed-layout pages, shown by the EPUB navigator.
+    var comicPreferences: EPUBPreferences {
+        EPUBPreferences(
+            spread: Spread(rawValue: values.comicSpread) ?? .auto,
+            theme: values.theme.readium
         )
     }
 

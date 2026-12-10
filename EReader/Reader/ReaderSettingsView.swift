@@ -20,6 +20,8 @@ struct ReaderSettingsView: View {
 
                 if format == .epub {
                     epubSections(settings: $settings.values)
+                } else if format == .cbz {
+                    comicSections(settings: $settings.values)
                 } else {
                     Section("Layout") {
                         Toggle("Continuous Scrolling", isOn: $settings.values.pdfScroll)
@@ -29,7 +31,7 @@ struct ReaderSettingsView: View {
                 Section {
                     Toggle("Pages Left on Page", isOn: $settings.values.showPagesLeft)
                 } footer: {
-                    Text("Shows how many pages are left in the chapter (in the book, for PDFs) at the bottom of the page.")
+                    Text("Shows how many pages are left in the chapter (in the book, for PDFs and comics) at the bottom of the page.")
                 }
 
                 translationSection(settings: $settings.values)
@@ -110,6 +112,31 @@ struct ReaderSettingsView: View {
             }
         } footer: {
             Text("Hebrew books are laid out right to left automatically. Change this only if a book shows the wrong way. Applies to this book only.")
+        }
+    }
+
+    @ViewBuilder
+    private func comicSections(settings values: Binding<ReaderSettings.Values>) -> some View {
+        Section {
+            Picker("Two Pages Side by Side", selection: values.comicSpread) {
+                Text("When Wide Enough").tag("auto")
+                Text("Never").tag("never")
+                Text("Always").tag("always")
+            }
+        } header: {
+            Text("Layout")
+        } footer: {
+            Text("\"When Wide Enough\" shows two pages on an iPad or an iPhone held sideways.")
+        }
+
+        Section {
+            Picker("Reading Direction", selection: $direction) {
+                Text("Automatic").tag(TextDirection.automatic)
+                Text("Left to Right").tag(TextDirection.leftToRight)
+                Text("Right to Left (Manga)").tag(TextDirection.rightToLeft)
+            }
+        } footer: {
+            Text("Automatic uses the direction the comic declares, or left to right. Applies to this comic only.")
         }
     }
 

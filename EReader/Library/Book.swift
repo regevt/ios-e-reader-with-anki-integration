@@ -4,6 +4,8 @@ import Foundation
 enum BookFormat: String, Codable, CaseIterable {
     case epub
     case pdf
+    /// Comic book: a ZIP of page images.
+    case cbz
 
     init?(fileExtension: String) {
         self.init(rawValue: fileExtension.lowercased())

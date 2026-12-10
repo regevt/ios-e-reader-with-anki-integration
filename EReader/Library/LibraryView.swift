@@ -112,7 +112,7 @@ struct LibraryView: View {
         }
         .fileImporter(
             isPresented: $showImporter,
-            allowedContentTypes: [UTType(filenameExtension: "epub") ?? .data, .pdf],
+            allowedContentTypes: [UTType(filenameExtension: "epub") ?? .data, .pdf, UTType(filenameExtension: "cbz") ?? .zip],
             allowsMultipleSelection: true
         ) { result in
             guard case let .success(urls) = result else { return }
@@ -162,7 +162,7 @@ struct LibraryView: View {
         ContentUnavailableView {
             Label("No Books Yet", systemImage: "books.vertical")
         } description: {
-            Text("Add EPUB or PDF files from the Files app, over Wi-Fi from any computer, or with Finder on a Mac.")
+            Text("Add EPUB, PDF or CBZ (comic) files from the Files app, over Wi-Fi from any computer, or with Finder on a Mac.")
         } actions: {
             Button("Import from Files") { showImporter = true }
                 .buttonStyle(.borderedProminent)
@@ -269,7 +269,7 @@ struct AddBooksHelpView: View {
                     Text("In the **Files** app, books can be moved into **On My iPhone › EReader**. From Safari, Mail or other apps, use **Share › EReader**.")
                 }
                 Section {
-                    Text("Sub-folders are fine: books in them still show up. Only DRM-free EPUB and PDF files can be opened.")
+                    Text("Sub-folders are fine: books in them still show up. Only DRM-free EPUB, PDF and CBZ (comic) files can be opened.")
                         .foregroundStyle(.secondary)
                 }
             }

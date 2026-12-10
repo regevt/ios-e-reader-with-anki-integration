@@ -37,8 +37,8 @@ enum TransferPage {
   <p class="sub">Add, download or remove books on your iPhone. Keep the Wi-Fi Transfer screen open on the phone.</p>
 
   <label id="drop">
-    <input id="picker" type="file" accept=".epub,.pdf" multiple hidden>
-    <div><strong>Choose books</strong> or drop EPUB / PDF files here</div>
+    <input id="picker" type="file" accept=".epub,.pdf,.cbz" multiple hidden>
+    <div><strong>Choose books</strong> or drop EPUB / PDF / CBZ files here</div>
   </label>
   <div id="status"></div>
 
@@ -82,8 +82,8 @@ tbody.addEventListener('click', async e => {
 });
 
 function upload(files) {
-  files = [...files].filter(f => /\.(epub|pdf)$/i.test(f.name));
-  if (!files.length) { status.textContent = 'Only .epub and .pdf files can be added.'; return; }
+  files = [...files].filter(f => /\.(epub|pdf|cbz)$/i.test(f.name));
+  if (!files.length) { status.textContent = 'Only .epub, .pdf and .cbz files can be added.'; return; }
   const form = new FormData();
   files.forEach(f => form.append('files', f, f.name));
   const xhr = new XMLHttpRequest();
