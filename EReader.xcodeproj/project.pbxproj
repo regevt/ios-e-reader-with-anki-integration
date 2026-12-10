@@ -1,0 +1,326 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E1000000000000000000C003 /* ReadiumShared in Frameworks */ = {isa = PBXBuildFile; productRef = E1000000000000000000B003 /* ReadiumShared */; };
+		E1000000000000000000C004 /* ReadiumStreamer in Frameworks */ = {isa = PBXBuildFile; productRef = E1000000000000000000B004 /* ReadiumStreamer */; };
+		E1000000000000000000C005 /* ReadiumNavigator in Frameworks */ = {isa = PBXBuildFile; productRef = E1000000000000000000B005 /* ReadiumNavigator */; };
+		E1000000000000000000C006 /* ReadiumGCDWebServer in Frameworks */ = {isa = PBXBuildFile; productRef = E1000000000000000000B006 /* ReadiumGCDWebServer */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E1000000000000000000A004 /* EReader.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EReader.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1000000000000000000A010 /* EReader-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "EReader-Info.plist"; sourceTree = "<group>"; };
+		E1000000000000000000A012 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Signing.xcconfig; sourceTree = "<group>"; };
+		E1000000000000000000A011 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E1000000000000000000A005 /* EReader */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EReader;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E1000000000000000000A008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1000000000000000000C003 /* ReadiumShared in Frameworks */,
+				E1000000000000000000C004 /* ReadiumStreamer in Frameworks */,
+				E1000000000000000000C005 /* ReadiumNavigator in Frameworks */,
+				E1000000000000000000C006 /* ReadiumGCDWebServer in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E1000000000000000000A002 = {
+			isa = PBXGroup;
+			children = (
+				E1000000000000000000A011 /* README.md */,
+				E1000000000000000000A012 /* Signing.xcconfig */,
+				E1000000000000000000A010 /* EReader-Info.plist */,
+				E1000000000000000000A005 /* EReader */,
+				E1000000000000000000A003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E1000000000000000000A003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1000000000000000000A004 /* EReader.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E1000000000000000000A006 /* EReader */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1000000000000000000A00B /* Build configuration list for PBXNativeTarget "EReader" */;
+			buildPhases = (
+				E1000000000000000000A007 /* Sources */,
+				E1000000000000000000A008 /* Frameworks */,
+				E1000000000000000000A009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E1000000000000000000A005 /* EReader */,
+			);
+			name = EReader;
+			packageProductDependencies = (
+				E1000000000000000000B003 /* ReadiumShared */,
+				E1000000000000000000B004 /* ReadiumStreamer */,
+				E1000000000000000000B005 /* ReadiumNavigator */,
+				E1000000000000000000B006 /* ReadiumGCDWebServer */,
+			);
+			productName = EReader;
+			productReference = E1000000000000000000A004 /* EReader.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E1000000000000000000A001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					E1000000000000000000A006 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = E1000000000000000000A00A /* Build configuration list for PBXProject "EReader" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E1000000000000000000A002;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E1000000000000000000B001 /* XCRemoteSwiftPackageReference "swift-toolkit" */,
+				E1000000000000000000B002 /* XCRemoteSwiftPackageReference "GCDWebServer" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E1000000000000000000A003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1000000000000000000A006 /* EReader */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E1000000000000000000A009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E1000000000000000000A007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E1000000000000000000A00C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E1000000000000000000A00D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E1000000000000000000A00E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000A012 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "EReader-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = EReader;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).EReader";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E1000000000000000000A00F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E1000000000000000000A012 /* Signing.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "EReader-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = EReader;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_ID_PREFIX).EReader";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E1000000000000000000A00A /* Build configuration list for PBXProject "EReader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1000000000000000000A00C /* Debug */,
+				E1000000000000000000A00D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E1000000000000000000A00B /* Build configuration list for PBXNativeTarget "EReader" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1000000000000000000A00E /* Debug */,
+				E1000000000000000000A00F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E1000000000000000000B001 /* XCRemoteSwiftPackageReference "swift-toolkit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/readium/swift-toolkit.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.11.1;
+			};
+		};
+		E1000000000000000000B002 /* XCRemoteSwiftPackageReference "GCDWebServer" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/readium/GCDWebServer.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E1000000000000000000B003 /* ReadiumShared */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E1000000000000000000B001 /* XCRemoteSwiftPackageReference "swift-toolkit" */;
+			productName = ReadiumShared;
+		};
+		E1000000000000000000B004 /* ReadiumStreamer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E1000000000000000000B001 /* XCRemoteSwiftPackageReference "swift-toolkit" */;
+			productName = ReadiumStreamer;
+		};
+		E1000000000000000000B005 /* ReadiumNavigator */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E1000000000000000000B001 /* XCRemoteSwiftPackageReference "swift-toolkit" */;
+			productName = ReadiumNavigator;
+		};
+		E1000000000000000000B006 /* ReadiumGCDWebServer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E1000000000000000000B002 /* XCRemoteSwiftPackageReference "GCDWebServer" */;
+			productName = ReadiumGCDWebServer;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = E1000000000000000000A001 /* Project object */;
+}
